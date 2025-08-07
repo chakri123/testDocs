@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web SDK4 Sample Test Data</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff8dc;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .section h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #f39c12;
+            padding-bottom: 10px;
+        }
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+        .data-item {
+            background: #fffbf0;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #f39c12;
+        }
+        .data-item h3 {
+            margin: 0 0 10px 0;
+            color: #2c3e50;
+        }
+        .data-item p {
+            margin: 5px 0;
+            color: #666;
+        }
+        .btn {
+            background: #f39c12;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .btn:hover {
+            background: #e67e22;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Web SDK4 Sample Test Data</h1>
+        
+        <div class="section">
+            <h2>Notification & Messaging Data</h2>
+            <div class="data-grid">
+                <div class="data-item">
+                    <h3>Push Notification Service</h3>
+                    <p><strong>ID:</strong> SDK4_PUSH_001</p>
+                    <p><strong>Sent:</strong> 5,234</p>
+                    <p><strong>Delivered:</strong> 4,987</p>
+                    <p><strong>Success Rate:</strong> 95.3%</p>
+                </div>
+                <div class="data-item">
+                    <h3>Email Campaign</h3>
+                    <p><strong>ID:</strong> SDK4_EMAIL_001</p>
+                    <p><strong>Subject:</strong> Weekly Newsletter</p>
+                    <p><strong>Recipients:</strong> 12,456</p>
+                    <p><strong>Open Rate:</strong> 24.7%</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>SDK4 Test Actions</h2>
+            <button class="btn" onclick="testSDK4()">Test SDK4 Functions</button>
+            <button class="btn" onclick="loadSDK4Data()">Load SDK4 Data</button>
+            
+            <div id="sdk4-results" style="margin-top: 20px; padding: 15px; background: #fffbf0; border-radius: 5px; display: none;">
+                <h3>SDK4 Results:</h3>
+                <pre id="sdk4-content"></pre>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function testSDK4() {
+            const resultsDiv = document.getElementById('sdk4-results');
+            const resultsContent = document.getElementById('sdk4-content');
+            
+            resultsDiv.style.display = 'block';
+            resultsContent.textContent = 'SDK4 Test Results:\n' + JSON.stringify({
+                sdk_version: '4.0.0',
+                test_status: 'passed',
+                timestamp: new Date().toISOString(),
+                features: ['push_notifications', 'email_campaigns', 'sms_messaging', 'webhooks']
+            }, null, 2);
+        }
+
+        function loadSDK4Data() {
+            const resultsDiv = document.getElementById('sdk4-results');
+            const resultsContent = document.getElementById('sdk4-content');
+            
+            resultsDiv.style.display = 'block';
+            resultsContent.textContent = 'SDK4 Data Loaded:\nNotifications: 5,234 sent\nEmails: 12,456 recipients\nStatus: Active';
+        }
+    </script>
+</body>
+</html>
